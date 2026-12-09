@@ -1,0 +1,43 @@
+:root {
+    --kolor-glowny: #2e7d32;   /* zieleń - akcenty, przyciski */
+    --kolor-tlo: #f5f5f5;
+    --kolor-tekst: #212121;
+    --kolor-bledu: #c62828;
+    --font: 'Segoe UI', Arial, sans-serif;
+    --odstep: 16px;
+    --promien: 8px;            /* zaokrąglenia przycisków/kart */
+}
+
+body {
+    font-family: var(--font);
+    color: var(--kolor-tekst);
+    background: var(--kolor-tlo);
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--odstep);
+}
+
+h1, h2 {
+    color: var(--kolor-glowny);
+}
+
+a {
+    color: var(--kolor-glowny);
+}
+
+.przycisk {
+    display: inline-block;
+    background: var(--kolor-glowny);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: var(--promien);
+    text-decoration: none;
+}
+
+.nawigacja a {
+    margin-right: var(--odstep);
+}
