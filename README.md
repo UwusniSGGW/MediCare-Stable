@@ -1,11 +1,3 @@
-# MediCare-Stable
-Główne repozytorium zawierające stabilną wersję oprogramowania
-
-# Polityka pisania kodu
-Jak który mi spróbuje zpushować na main-a bez konsultacji ze mną to zabiję.
-Pull requesty wykonujemy z własnych forków repozytorium.
-
-
 # Sekcja Frontend
 
 Frontend piszemy w czystym HTML/CSS/JavaScript, bez frameworków i bez build-tools.
@@ -43,10 +35,7 @@ to wypełnić je formularzami, listami i wyglądem.
 - Nowa podstrona = nowy plik w `strony/` + link z nawigacji.
 - Kolory, font i odstępy bierzemy ze zmiennych w `css/style.css` (`:root`), nie hardkodujemy wartości.
 - Dane testowe (`mock-api.js`) zostaną dodane później. Umowa z backendem: rejestracja → int
-  (0 = git, 1+ = kod błędu), logowanie → int (wartość ciasteczka) lub null, wyloguj → true/false,
-  wyszukiwanie terminów → posortowana lista (najbliższe → najdalsze). Gdy backend (ASP.NET)
-  będzie gotowy, podmieniamy tylko wywołania.
-- Style tylko w `css/style.css`.
+  (0 = git, 1+ = kod błędu), logowanie → int (wartość ciasteczka) lub null, wyloguj → true/false
 
 ## Uruchomienie
 
