@@ -5,6 +5,7 @@ Każdy plik `.html` otwiera się bezpośrednio w przeglądarce, więc wystarczy 
 
 ## Struktura
 
+```
 frontend/
 ├── index.html              # strona główna + linki do wszystkich widoków
 ├── strony/
@@ -19,6 +20,7 @@ frontend/
 └── js/
     ├── mock-api.js         # dane testowe, DODANE PÓŹNIEJ (ten sam kształt co API backendu)
     └── wspolne.js          # nawigacja, auth key/ciasteczko, wspólne renderowanie
+```
 
 Strony w `strony/` to na razie szkielet z linkami, nie gotowe widoki. Wasza robota
 to wypełnić je formularzami, listami i wyglądem.
