@@ -60,7 +60,10 @@ create table users
         unique
         constraint users_email_check
             check (length(TRIM(BOTH FROM email)) > 0),
-    password_hash text         not null
+    phone varchar(20) not null
+        constraint users_phone_check
+            check (length(TRIM(BOTH FROM phone)) > 0),
+    password_hash text not null
 );
 
 create table referrals
