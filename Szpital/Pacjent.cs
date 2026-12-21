@@ -1,36 +1,34 @@
 ﻿namespace Szpital;
-public class Pacjent
-{
 
-    public Guid Id { get; private set; }
-    public string Imie { get; private set; }
-    public string Nazwisko { get; private set; }
+public class Patient
+{
+    public int Id { get; private set; }
+    public string Name { get; private set; }
+    public string Surname { get; private set; }
     public Pesel Pesel { get; private set; }
     public Email Email { get; private set; }
-    public string Telefon { get; private set; }
-    
-    public Pacjent(string imie, string nazwisko, Pesel pesel, Email email, string telefon)
+    public string Phone { get; private set; }
+
+    public Patient(string name, string surname, Pesel pesel, Email email, string phone)
     {
-        if (string.IsNullOrWhiteSpace(imie) || string.IsNullOrWhiteSpace(nazwisko))
+        if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(surname))
             throw new ArgumentException("Imię i nazwisko są wymagane.");
 
-        Id = Guid.NewGuid();
-        Imie = imie.Trim();
-        Nazwisko = nazwisko.Trim();
+        Name = name.Trim();
+        Surname = surname.Trim();
         Pesel = pesel ?? throw new ArgumentNullException(nameof(pesel));
-        ZaktualizujKontakt(email, telefon);
+        UpdateContact(email, phone);
     }
 
-    public void ZaktualizujKontakt(Email nowyEmail, string nowyTelefon)
+    public void UpdateContact(Email newEmail, string newPhone)
     {
-        Email = nowyEmail ?? throw new ArgumentNullException(nameof(nowyEmail));
-        
-        if (string.IsNullOrWhiteSpace(nowyTelefon))
+        Email = newEmail ?? throw new ArgumentNullException(nameof(newEmail));
+
+        if (string.IsNullOrWhiteSpace(newPhone))
             throw new ArgumentException("Numer telefonu jest wymagany.");
-            
-        Telefon = nowyTelefon.Trim();
+
+        Phone = newPhone.Trim();
     }
 
-    public bool CzyPelnoletni(DateOnly asOfDate) => Pesel.CalculateAge(asOfDate) >= 18;
-    
+    public bool IsAdult(DateOnly asOfDate) => Pesel.CalculateAge(asOfDate) >= 18;
 }
