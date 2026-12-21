@@ -1,0 +1,12 @@
+.idea/
+.vscode/
+*.sln.iml
+*.user
+
+bin/
+obj/
+*.suo
+*.cache
+
+.DS_Store
+Thumbs.db
