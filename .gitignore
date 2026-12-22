@@ -2,6 +2,7 @@
 .vscode/
 *.sln.iml
 *.user
+.env
 
 bin/
 obj/
