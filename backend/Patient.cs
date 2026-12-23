@@ -1,5 +1,4 @@
-﻿namespace Szpital;
-
+﻿namespace MediCare;
 public class Patient
 {
     public int Id { get; private set; }

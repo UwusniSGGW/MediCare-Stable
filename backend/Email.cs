@@ -1,4 +1,4 @@
-﻿namespace Szpital;
+﻿namespace MediCare;
 
 public record Email
 {
