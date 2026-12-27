@@ -1,6 +1,6 @@
 namespace MediCare.Enums;
 
-public enum StatusCode uint
+public enum StatusCode : uint
 {
 	Ok = 0,
 	UnknownError = 1,
