@@ -1,6 +1,5 @@
 ﻿namespace MediCare;
 
-
 public record Email
 {
     public string Value { get; }
