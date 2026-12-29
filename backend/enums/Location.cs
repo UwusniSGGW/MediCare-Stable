@@ -1,27 +1,23 @@
 namespace MediCare.Enums;
 
-public enum Location : uint
+public enum Region
 {
-	Warszawa = 0,
-	Radom = 1,
-	Sosnowiec = 2,
-	Krakow = 3,
-	Lodz = 4,
-	Wroclaw = 5,
-	Poznan = 6,
-	Gdansk = 7,
-	Szczecin = 8,
-	Bydgoszcz = 9,
-	Lublin = 10,
-	Bialystok = 11,
-	Katowice = 12,
-	Gdynia = 13,
-	Czestochowa = 14,
-	Torun = 15,
-	Rzeszow = 16,
-	Kielce = 17,
-	Olsztyn = 18,
-	Opole = 19,
-	ZielonaGora = 20,
-	GorzowWielkopolski = 21
+    Ursynow = 1,
+    Wilanow = 2,
+    Wlochy = 3,
+    Ursus = 4,
+    Mokotow = 5,
+    Wawer = 6,
+    Ochota = 7,
+    Wola = 8,
+    Bemowo = 9,
+    Bielany = 10,
+    Bialoleka = 11,
+    Zoliborz = 12,
+    Srodmiescie = 13,
+    PragaPolnoc = 14,
+    PragaPoludnie = 15,
+    Targowek = 16,
+    Rembertow = 17,
+    Wesola = 18
 }
