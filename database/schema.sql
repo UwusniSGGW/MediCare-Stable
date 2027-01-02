@@ -93,3 +93,11 @@ create table appointments
     status_id    integer   not null
         references statuses
 );
+create table doctors
+(
+    id           serial primary key,
+    name         varchar(50) not null check (length(trim(name)) > 0),
+    surname      varchar(50) not null check (length(trim(surname)) > 0),
+    hospital_id  integer     not null references hospitals,
+    specialty_id integer     not null references specialties
+);
