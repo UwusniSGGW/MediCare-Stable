@@ -1,20 +1,11 @@
 namespace MediCare;
 
-public class Referral
-{
-    public int Id { get; }
-    public int PatientId { get; }
-    public int SpecialtyId { get; }
-    public DateOnly IssueDate { get; }
-    public bool IsUsed { get; }
-
-    public Referral(int id, int patientId, int specialtyId,
-                    DateOnly issueDate, bool isUsed)
-    {
-        Id = id;
-        PatientId = patientId;
-        SpecialtyId = specialtyId;
-        IssueDate = issueDate;
-        IsUsed = isUsed;
-    }
-}
+// Snapshot skierowania z bazy — czyste dane, bez logiki (stąd record, nie class).
+// Zachowanie (rezerwacja, wykorzystanie) siedzi w ReferralManager / przyszłych managerach.
+public record Referral(
+    int Id,
+    string NrSkierowania,
+    int PatientId,
+    int SpecialtyId,
+    DateOnly IssueDate,
+    bool IsUsed);

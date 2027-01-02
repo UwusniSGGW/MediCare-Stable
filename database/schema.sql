@@ -68,14 +68,16 @@ create table users
 
 create table referrals
 (
-    id           serial
-        primary key,
-    patient_id   integer                      not null
+    id             serial primary key,
+    nr_skierowania char(9)  not null unique
+        constraint referrals_nr_skierowania_check
+            check (nr_skierowania ~ '^[a-z]{3}[0-9]{6}$'),
+    patient_id     integer                      not null
         references users,
-    specialty_id integer                      not null
+    specialty_id   integer                      not null
         references specialties,
-    issue_date   date    default CURRENT_DATE not null,
-    is_used      boolean default false        not null
+    issue_date     date    default CURRENT_DATE not null,
+    is_used        boolean default false        not null
 );
 
 create table appointments
