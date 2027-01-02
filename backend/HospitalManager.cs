@@ -38,7 +38,7 @@ public class HospitalManager
 
     public DanePlacowki? GetHospital(int id)
     {
-        int hospitalId;
+        int hospitalId, regionId;
         string name, address, regionName;
 
         using (var cmd = _connection.CreateCommand())
@@ -57,11 +57,11 @@ public class HospitalManager
             hospitalId = reader.GetInt32(0);
             name = reader.GetString(1);
             address = reader.GetString(2);
-            var regionId = reader.GetInt32(3);
+            regionId = reader.GetInt32(3);
             regionName = reader.GetString(4);
+        } // reader zamknięty — dopiero teraz druga komenda na tym samym połączeniu (fix z testów)
 
-            return BuildHospital(hospitalId, name, address, regionId, regionName);
-        }
+        return BuildHospital(hospitalId, name, address, regionId, regionName);
     }
 
     public DaneLekarza? GetDoctor(int id)
