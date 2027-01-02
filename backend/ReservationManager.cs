@@ -39,3 +39,88 @@ public sealed class ReservationManager
                     JOIN statuses s ON s.id = a.status_id
                     WHERE a.id = @appointmentId
                     FOR UPDATE OF a
+                    """, ("@appointmentId", appointmentId)))
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return (false, "AppointmentNotFound");
+
+                    if (!reader.IsDBNull(1) || reader.GetString(2) != "available")
+                        return (false, "SlotUnavailable");
+
+                    specialtyId = reader.GetInt32(0);
+                }
+
+                // Sprawdzamy spójność skierowania i rezerwacji.
+                using (var command = CreateCommand(connection, transaction, """
+                    SELECT specialty_id, is_used
+                    FROM referrals
+                    WHERE id = @referralId AND patient_id = @patientId
+                    FOR UPDATE
+                    """, ("@referralId", referralId), ("@patientId", patientId)))
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return (false, "ReferralNotFound");
+
+                    if (reader.GetBoolean(1))
+                        return (false, "ReferralAlreadyUsed");
+
+                    if (reader.GetInt32(0) != specialtyId)
+                        return (false, "SpecialtyMismatch");
+                }
+
+                using (var command = CreateCommand(connection, transaction, """
+                    UPDATE appointments
+                    SET referral_id = @referralId,
+                        status_id = (SELECT id FROM statuses WHERE name = 'booked')
+                    WHERE id = @appointmentId
+                      AND start_date > LOCALTIMESTAMP
+                    """, ("@referralId", referralId), ("@appointmentId", appointmentId)))
+                {
+                    if (command.ExecuteNonQuery() != 1)
+                        return (false, "SlotUnavailable");
+                }
+
+                using (var command = CreateCommand(connection, transaction, """
+                    UPDATE referrals
+                    SET is_used = TRUE
+                    WHERE id = @referralId AND is_used = FALSE
+                    """, ("@referralId", referralId)))
+                {
+                    if (command.ExecuteNonQuery() != 1)
+                        return (false, "ReferralAlreadyUsed");
+                }
+
+                // Zapisujemy obie zmiany razem.
+                transaction.Commit();
+                return (true, null);
+            }
+            catch (DbException)
+            {
+                return (false, "DatabaseError");
+            }
+        }
+    }
+
+    private static DbCommand CreateCommand(
+        DbConnection connection,
+        DbTransaction transaction,
+        string sql,
+        params (string Name, int Value)[] parameters)
+    {
+        var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = sql;
+
+        foreach (var (name, value) in parameters)
+        {
+            var parameter = command.CreateParameter();
+            parameter.ParameterName = name;
+            parameter.Value = value;
+            command.Parameters.Add(parameter);
+        }
+
+        return command;
+    }
+}
