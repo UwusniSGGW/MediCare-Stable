@@ -57,9 +57,9 @@ app.MapGet("/skierowania/{id:int}", (ReferralManager manager, int patientId, int
         : Results.Ok(new { status_code = 0, data = referral });
 });
 
-app.MapPost("/skierowania", (ReferralManager manager, int patientId, int specialtyId) =>
+app.MapPost("/skierowania", (ReferralManager manager, int patientId, int specialtyId, string nrSkierowania) =>
 {
-    var referral = manager.RegisterReferral(patientId, specialtyId);
+    var referral = manager.RegisterReferral(patientId, specialtyId, nrSkierowania);
     return Results.Ok(new { status_code = 0, data = referral });
 });
 

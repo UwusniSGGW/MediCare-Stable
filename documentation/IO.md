@@ -197,28 +197,34 @@ In:
 | id         | int    |       |
 
 Out:
-| param_name     | type           | notes |
-|----------------|----------------|-------|
-| status_code    | StatusCodeEnum |       |
-| id             | int            |       |
-| specjalnosc    | string         |       |
-| data_wystawienia| date          | `yyyy-MM-dd` |
-| czy_wykorzystane| bool          |       |
+| param_name      | type           | notes |
+|-----------------|----------------|-------|
+| status_code     | StatusCodeEnum |       |
+| id              | int            |       |
+| nr_skierowania  | string         | format: 3 litery specjalizacji + 6 cyfr (np. kar123456) |
+| specjalnosc     | string         |       |
+| data_wystawienia| date           | `yyyy-MM-dd` |
+| czy_wykorzystane| bool           |       |
 
 ##### Rejestracja skierowania
-> Zmiana v2: usunięto `nr_skier` — numer nadaje system po stronie serwera (zgodnie z implementacją).
+> Numer skierowania **nadaje lekarz** (na papierze/systemie lekarza) i pacjent podaje go przy rejestracji.
+> Backend waliduje: format `^[a-z]{3}[0-9]{6}$` + zgodność prefiksu ze specjalizacją + unikalność w bazie.
+> Przykłady: `kar123456` (Kardiologia), `der765432` (Dermatologia), `ort234567` (Ortopedia), `neu345678` (Neurologia).
+> Duplikat numeru → `Conflict`.
 
 In:
-| param_name      | type   | notes |
-|-----------------|--------|-------|
-| auth_key        | string |       |
-| id_specjalnosci | int    |       |
+| param_name      | type   | notes                                            |
+|-----------------|--------|--------------------------------------------------|
+| auth_key        | string |                                                  |
+| nr_skierowania  | string | format: 3 litery specjalizacji + 6 cyfr          |
+| id_specjalnosci | int    | prefiks numeru musi zgadzać się ze specjalizacją |
 
 Out:
 | param_name       | type           | notes |
 |------------------|----------------|-------|
-| status_code      | StatusCodeEnum |       |
+| status_code      | StatusCodeEnum | ValidationError (format/prefiks), Conflict (duplikat) |
 | id               | int            |       |
+| nr_skierowania   | string         |       |
 | specjalnosc      | string         |       |
 | data_wystawienia | date           |       |
 | czy_wykorzystane | bool           | zawsze false przy rejestracji |
@@ -309,7 +315,7 @@ Out:
 - `LocationEnum` → `RegionEnum` (18 dzielnic Warszawy, zgodnie z bazą).
 - StatusCodeEnum rozpisany do 6 wartości z opisem użycia.
 - Zdefiniowano struktury: DaneLekarzaStruct, DanePlacowkiStruct, RezerwacjaTerminuStruct.
-- Rejestracja skierowania: usunięto `nr_skier` (numer nadaje serwer), dodano `id_specjalnosci` — zgodnie z implementacją.
+- Rejestracja skierowania: `nr_skierowania` nadaje lekarz i jest WYMAGANY — format: 3 litery specjalizacji + 6 cyfr (np. kar123456), walidowany przez backend (format + prefiks = specjalizacja), unikalny w bazie (kolumna w tabeli referrals).
 - Dodano operacje: Wyszukiwanie terminów (pełna definicja), Zarezerwuj termin (pełna definicja), Anuluj wizytę.
 - Ustalenia ogólne: formaty dat, page 0-based, hasło nigdy w odpowiedziach API.
 - Typy `id_placowki`/`id_lekarza`: string → int.
